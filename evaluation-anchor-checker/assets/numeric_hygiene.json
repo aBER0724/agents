@@ -1,0 +1,78 @@
+{
+  "task_keywords": [
+    "task",
+    "tasks",
+    "benchmark",
+    "benchmarks",
+    "dataset",
+    "datasets",
+    "real-world",
+    "simulation",
+    "sim-to-real",
+    "transfer",
+    "generalization",
+    "manipulation",
+    "navigation",
+    "robot",
+    "robotic",
+    "embodiment"
+  ],
+  "metric_keywords": [
+    "success",
+    "success rate",
+    "accuracy",
+    "error",
+    "reward",
+    "score",
+    "metric",
+    "metrics",
+    "pass rate",
+    "win rate",
+    "precision",
+    "recall",
+    "f1"
+  ],
+  "constraint_keywords": [
+    "latency",
+    "cost",
+    "budget",
+    "tool access",
+    "horizon",
+    "embodiment",
+    "sensing",
+    "constraint",
+    "constraints",
+    "deployment",
+    "real-world",
+    "simulation",
+    "retry",
+    "seed"
+  ],
+  "numeric_sentence_patterns": [
+    "\\b\\d+(?:\\.\\d+)?%?\\b",
+    "\\b\\d+x\\b",
+    "\\b\\d+\\s+tasks?\\b"
+  ],
+  "weaken_templates": {
+    "default": [
+      "That number belongs to the cited setup in {task}; without fuller {metric} and {constraint} detail it should not be read as a portable comparison in {title_lower}",
+      "This result remains setup-bound in {task}, especially under its reported {metric} and {constraint} conditions, rather than travelling as a broader comparison in {title_lower}",
+      "The cited number only holds under the stated setup in {task}; fuller {metric} and {constraint} detail is still needed before it can travel beyond {title_lower}"
+    ],
+    "performance": [
+      "This benchmark edge stays local to the reported setup in {task}; it still needs fuller {metric} and {constraint} detail before it can travel across {title_lower}",
+      "The reported improvement should be read inside the cited setup for {task}, including its {metric} and {constraint} conditions, rather than as a portable gain in {title_lower}",
+      "The performance edge is still setup-bound in {task}; without fuller {metric} and {constraint} detail it should not be promoted into a broader comparison in {title_lower}"
+    ],
+    "tradeoff": [
+      "That trade-off is only demonstrated under the stated setup in {task}, especially under its {constraint} conditions, rather than across {title_lower} at large",
+      "The cited trade-off should be read as local to the reported setup in {task}, with its {constraint} conditions doing much of the work",
+      "This trade-off remains setup-bound in {task}; it does not travel cleanly beyond its stated {constraint} conditions in {title_lower}"
+    ],
+    "comparison": [
+      "This numeric margin is still setup-bound in {task}; without fuller {metric} and {constraint} detail it should not be treated as a portable ranking in {title_lower}",
+      "The comparison only holds as stated for the cited setup in {task}; fuller {metric} and {constraint} detail is still needed before the margin can travel across {title_lower}",
+      "The reported edge stays benchmark-local in {task}; the numeric margin remains too dependent on its {metric} and {constraint} conditions to function as a broader ranking in {title_lower}"
+    ]
+  }
+}
