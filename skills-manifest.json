@@ -1,0 +1,327 @@
+{
+  "selection_rule": "active skills used at least fifteen times in the current profile plus explicitly retained core workflows; stale and unused skills excluded",
+  "skills": [
+    {
+      "name": "anki-connect",
+      "source": "productivity/anki-connect",
+      "use_count": 28,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/anki-card-styling.md",
+        "references/anki-sync-divergence-fix.md",
+        "references/ankiweb-browser-scraper.md",
+        "references/ankiweb-native-sync-protocol.md",
+        "references/bulk-note-content-generation.md",
+        "references/xbghc-anki-cli-native-sync.md",
+        "scripts/batch_update_notes.py"
+      ]
+    },
+    {
+      "name": "citation-audit",
+      "source": "research/citation-audit",
+      "use_count": 17,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "cloudpaste-webdav",
+      "source": "devops/cloudpaste-webdav",
+      "use_count": 41,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/apple-health-lifeos-ingest.md",
+        "references/auth-retry-and-indexing.md",
+        "references/cloudpaste-webdav-diagnostics.md",
+        "references/ios-shortcuts-webdav.md",
+        "references/large-file-split-upload.md",
+        "references/scoped-batch-upload-preflight.md",
+        "references/scoped-batch-upload.md"
+      ]
+    },
+    {
+      "name": "codex-research-and-remote-workflows",
+      "source": "autonomous-ai-agents/codex-research-and-remote-workflows",
+      "use_count": 81,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/approval-broker-pattern.md",
+        "references/codex-research-freshness-and-turn-identity.md",
+        "references/local-proxy-and-remote-control.md",
+        "references/typst-cjk-font-revision.md"
+      ]
+    },
+    {
+      "name": "daily-morning-report",
+      "source": "productivity/daily-morning-report",
+      "use_count": 174,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/aber-daily-schedule.md",
+        "references/ankiweb-sync-protocol.md",
+        "references/delivery-dm-only-2026-07.md",
+        "references/jlpt-grammar-points.md",
+        "references/jlpt-vocabulary-kanji.md"
+      ]
+    },
+    {
+      "name": "daily-news",
+      "source": "devops/daily-news",
+      "use_count": 560,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/api-access-testing.md",
+        "references/asr-groq-config.md",
+        "references/card-design-spec.md",
+        "references/channel-id-discovery.md",
+        "references/cobalt-setup.md",
+        "references/cron-config-bugs.md",
+        "references/cron-delivery-debug-2026-05.md",
+        "references/cron-preview-and-delete.md",
+        "references/cron-prompt-wipe-and-channel-mixup-2026-07.md",
+        "references/cs-topic-history.md",
+        "references/daily-digest-format.md",
+        "references/daily-song-dj.md",
+        "references/daily-song-format.md",
+        "references/dedup-bug-2026-05.md",
+        "references/format-examples.md",
+        "references/image-dedup-translation.md",
+        "references/morning-digest-u2060-and-spacing-2026-06-01.md",
+        "references/orien-daily-dev-manual-preview.md",
+        "references/orien-daily-rich-dev-preview-2026-07.md",
+        "references/rss-sources.md",
+        "references/sent-ids-format-fix.md",
+        "references/sns-monitor-incident-2026-08.md",
+        "references/sns-monitor-video-timeout-2026-07.md",
+        "references/sns-monitor.md",
+        "references/spotify-deezer-api.md",
+        "references/study-review.md",
+        "references/telegram-bot-api.md",
+        "references/telegram-channel-ops.md",
+        "references/telegram-rich-messages-orien-daily.md",
+        "references/translation-name-protection.md",
+        "references/web-search-techniques.md",
+        "scripts/konatsu_monitor.py",
+        "scripts/orien_daily.py",
+        "scripts/orien_daily_card.py",
+        "scripts/orien_daily_fetch.py"
+      ]
+    },
+    {
+      "name": "dida365-daily-task",
+      "source": "productivity/dida365-daily-task",
+      "use_count": 141,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "github-operations",
+      "source": "github/github-operations",
+      "use_count": 12,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "grounded-citations",
+      "source": "research/grounded-citations",
+      "use_count": 22,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/citation-formats.md",
+        "references/grounding-rationale.md",
+        "scripts/_hermes_home.py",
+        "scripts/sources.py"
+      ]
+    },
+    {
+      "name": "hermes-agent",
+      "source": "autonomous-ai-agents/hermes-agent",
+      "use_count": 51,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "hermes-agent-skill-authoring",
+      "source": "software-development/hermes-agent-skill-authoring",
+      "use_count": 6,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "hermes-lifeos-integration",
+      "source": "devops/hermes-lifeos-integration",
+      "use_count": 48,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/apple-health-webdav-hae-v2.md",
+        "references/capability-ownership-and-doctor.md",
+        "references/context-refresh-derived-sync.md",
+        "references/hermes-hook-adapter.md",
+        "references/lifeos-hermes-install.md",
+        "references/lifeos-hermes-portability.md",
+        "references/principal-context-correction.md",
+        "references/principal-context-reconciliation.md",
+        "references/pulse-work-hermes-container.md",
+        "references/trakt-viewing-history.md",
+        "references/work-system-capture-and-tasklist.md"
+      ]
+    },
+    {
+      "name": "horoscope-daily",
+      "source": "creative/horoscope-daily",
+      "use_count": 57,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "jp-research-proposal",
+      "source": "productivity/jp-research-proposal",
+      "use_count": 31,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/sit-admission-pathways.md",
+        "references/tus-interview-uav-fanet-2026-07.md"
+      ]
+    },
+    {
+      "name": "jp-university-admission-notion",
+      "source": "productivity/jp-university-admission-notion",
+      "use_count": 41,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/japanese-university-admission-discovery.md",
+        "references/march-informatics-2027.md",
+        "references/output-template.md",
+        "references/sit-ssfs-vs-general.md",
+        "references/tus-rikadai-2026.md",
+        "references/uec-admission-findings.md"
+      ]
+    },
+    {
+      "name": "obsidian",
+      "source": "note-taking/obsidian",
+      "use_count": 16,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "obsidian-templater-entity-creation",
+      "source": "productivity/obsidian-templater-entity-creation",
+      "use_count": 1,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/professor-suite-creation.md"
+      ]
+    },
+    {
+      "name": "obsidian-templater-workflows",
+      "source": "note-taking/obsidian-templater-workflows",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/relationship-professor-suite.md"
+      ]
+    },
+    {
+      "name": "obsidian-vault-architecture",
+      "source": "note-taking/obsidian-vault-architecture",
+      "use_count": 41,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/cross-subject-atom-pattern.md",
+        "references/exam-experience-research.md",
+        "references/gym-movement-maintenance.md",
+        "references/jlpt-grammar-pdf-ocr-and-lesson-splitting.md"
+      ]
+    },
+    {
+      "name": "obsidian-webdav",
+      "source": "note-taking/obsidian-webdav",
+      "use_count": 48,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/batch-note-atomization-probability.md",
+        "references/note-exam-indexing.md",
+        "references/review-subject-update.md"
+      ]
+    },
+    {
+      "name": "oriendaily-cron-safety",
+      "source": "devops/oriendaily-cron-safety",
+      "use_count": 26,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/rich-message-imgbed.md"
+      ]
+    },
+    {
+      "name": "research-lit",
+      "source": "research/research-lit",
+      "use_count": 16,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "rote",
+      "source": "productivity/rote",
+      "use_count": 289,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/commands.md",
+        "references/cron-memo-pattern.md",
+        "references/openkey-write-verify.md",
+        "references/troubleshooting.md"
+      ]
+    },
+    {
+      "name": "software-development-workflows",
+      "source": "software-development/software-development-workflows",
+      "use_count": 3,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "ticktick-mcp",
+      "source": "productivity/ticktick-mcp",
+      "use_count": 105,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/date-and-completed.md"
+      ]
+    }
+  ],
+  "missing_local_sources": []
+}

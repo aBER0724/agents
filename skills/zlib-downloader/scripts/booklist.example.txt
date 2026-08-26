@@ -1,8 +1,0 @@
-# 书单示例文件
-# 每行一本书，可以是书名、作者、或者 "书名 作者" 的组合
-# 以 # 开头的行会被忽略
-
-Python Crash Course
-Clean Code Robert Martin
-The Pragmatic Programmer
-Design Patterns
