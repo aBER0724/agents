@@ -2,7 +2,7 @@
 
 A curated collection of the skills used regularly in this profile for Hermes, research, Japanese graduate admissions, Obsidian, automation, and software work.
 
-The repository is intentionally small: stale, archived, duplicate, provider-specific, and unused runtime skills are excluded. Current curated set: **26 skills**.
+The repository is intentionally small: stale, archived, duplicate, provider-specific, and unused runtime skills are excluded. Current curated set: **27 skills**.
 
 ## Curation rule
 
@@ -54,6 +54,7 @@ agent-skills/
 - [anki-connect](skills/anki-connect/)
 - [daily-morning-report](skills/daily-morning-report/)
 - [dida365-daily-task](skills/dida365-daily-task/)
+- [i-have-adhd](skills/i-have-adhd/)
 - [jp-research-proposal](skills/jp-research-proposal/)
 - [jp-university-admission-notion](skills/jp-university-admission-notion/)
 - [obsidian-templater-entity-creation](skills/obsidian-templater-entity-creation/)

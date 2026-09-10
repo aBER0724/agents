@@ -201,6 +201,15 @@
       ]
     },
     {
+      "name": "i-have-adhd",
+      "source": "github/ayghri/i-have-adhd",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "name": "jp-research-proposal",
       "source": "productivity/jp-research-proposal",
       "use_count": 31,
