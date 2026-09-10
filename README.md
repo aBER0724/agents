@@ -2,7 +2,7 @@
 
 A curated collection of the skills used regularly in this profile for Hermes, research, Japanese graduate admissions, Obsidian, automation, and software work.
 
-The repository is intentionally small: stale, archived, duplicate, provider-specific, and unused runtime skills are excluded. Current curated set: **25 skills**.
+The repository is intentionally small: stale, archived, duplicate, provider-specific, and unused runtime skills are excluded. Current curated set: **26 skills**.
 
 ## Curation rule
 
@@ -24,52 +24,53 @@ agent-skills/
 
 ### Hermes and agents
 
-- `codex-research-and-remote-workflows`
-- `hermes-agent`
+- [codex-research-and-remote-workflows](skills/codex-research-and-remote-workflows/)
+- [hermes-agent](skills/hermes-agent/)
 
 ### Creative
 
-- `horoscope-daily`
+- [horoscope-daily](skills/horoscope-daily/)
 
 ### Operations
 
-- `cloudpaste-webdav`
-- `daily-news`
-- `hermes-lifeos-integration`
-- `oriendaily-cron-safety`
+- [cloudpaste-webdav](skills/cloudpaste-webdav/)
+- [daily-news](skills/daily-news/)
+- [hermes-lifeos-integration](skills/hermes-lifeos-integration/)
+- [oriendaily-cron-safety](skills/oriendaily-cron-safety/)
 
 ### GitHub
 
-- `github-operations`
+- [github-operations](skills/github-operations/)
 
 ### Obsidian and notes
 
-- `obsidian`
-- `obsidian-templater-workflows`
-- `obsidian-vault-architecture`
-- `obsidian-webdav`
+- [obsidian](skills/obsidian/)
+- [obsidian-templater-workflows](skills/obsidian-templater-workflows/)
+- [obsidian-vault-architecture](skills/obsidian-vault-architecture/)
+- [obsidian-webdav](skills/obsidian-webdav/)
 
 ### Productivity
 
-- `anki-connect`
-- `daily-morning-report`
-- `dida365-daily-task`
-- `jp-research-proposal`
-- `jp-university-admission-notion`
-- `obsidian-templater-entity-creation`
-- `rote`
-- `ticktick-mcp`
+- [anki-connect](skills/anki-connect/)
+- [daily-morning-report](skills/daily-morning-report/)
+- [dida365-daily-task](skills/dida365-daily-task/)
+- [jp-research-proposal](skills/jp-research-proposal/)
+- [jp-university-admission-notion](skills/jp-university-admission-notion/)
+- [obsidian-templater-entity-creation](skills/obsidian-templater-entity-creation/)
+- [rote](skills/rote/)
+- [ticktick-mcp](skills/ticktick-mcp/)
 
 ### Research
 
-- `citation-audit`
-- `grounded-citations`
-- `research-lit`
+- [citation-audit](skills/citation-audit/)
+- [grounded-citations](skills/grounded-citations/)
+- [research-lit](skills/research-lit/)
 
 ### Software development
 
-- `hermes-agent-skill-authoring`
-- `software-development-workflows`
+- [hermes-agent-skill-authoring](skills/hermes-agent-skill-authoring/)
+- [gitlab-first-agent-development](skills/gitlab-first-agent-development/)
+- [software-development-workflows](skills/software-development-workflows/)
 
 ## Quick start
 

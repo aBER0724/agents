@@ -132,6 +132,15 @@
       ]
     },
     {
+      "name": "gitlab-first-agent-development",
+      "source": "software-development/gitlab-first-agent-development",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "name": "grounded-citations",
       "source": "research/grounded-citations",
       "use_count": 22,
