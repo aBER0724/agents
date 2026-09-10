@@ -1,7 +1,7 @@
 ---
 name: gitlab-first-agent-development
 description: Develop through GitLab and promote to GitHub safely.
-version: 0.5.0
+version: 0.6.0
 author: aBER0724, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -18,7 +18,7 @@ Use a GitLab mirror as the default collaboration workspace for agent-assisted de
 ## When to Use
 
 - An agent develops, reviews, or maintains a project that has a GitHub repository and a GitLab mirror.
-- The agent needs its own identity for branches, commits, issues, merge requests, comments, or CI work.
+- The agent performs repository work through the user's verified GitLab and Git identities.
 - The user wants to review and collaborate in GitLab before publishing accepted work to GitHub.
 - A completed GitLab change may later be promoted to GitHub.
 
@@ -30,7 +30,7 @@ Do not use this workflow when the user explicitly chooses another forge as the a
 2. **GitLab is the working forge and default referent.** Agent development and agent-user collaboration happen in the user's GitLab project by default. If the user says "仓库", "远端", "提交", "推送", "issue", "MR/PR", "里程碑", "wiki", or similar without explicitly naming a forge, interpret it as GitLab.
 3. **Milestones require user confirmation.** Before implementation, propose the project milestones, deliverables, dependencies, acceptance criteria, and review checkpoints; begin milestone execution only after the user confirms them.
 4. **Progress and knowledge must be visible in GitLab.** Represent active, completed, blocked, deferred, and newly discovered work through GitLab milestones, issues, merge requests, comments, labels, CI, and Wiki rather than keeping the only record in local notes or chat.
-5. **The agent uses its own GitLab identity as a collaborator.** It may create and self-assign branches, commits, issues, merge requests, comments, pipelines, and review artifacts inside the user's project under its authorized agent account. Agent identity grants operational attribution, not repository ownership.
+5. **All forge activity uses the user's identity.** Commits, pushes, issues, milestones, merge requests, comments, Wiki edits, pipelines, merges, tags, and releases must use credentials and attribution belonging to the user-designated account. Do not require or use a separate shared agent, bot, or service identity unless the user explicitly opts into one for a specific operation.
 6. **The agent maintains the backlog.** Create GitLab issues for future TODOs, discovered bugs, feature requests, technical debt, follow-up tests, documentation work, and risks when they should survive the current session.
 7. **The GitLab Wiki is the project knowledge base.** Maintain durable architecture, setup, operations, decisions, conventions, and milestone summaries in the user's GitLab Wiki; update affected pages as part of the same work that changes the project.
 8. **Collaboration history stays in GitLab.** Do not copy GitLab issues, milestones, merge requests, comments, mentions, boards, progress logs, decision discussions, or Wiki pages to GitHub.
@@ -38,9 +38,8 @@ Do not use this workflow when the user explicitly chooses another forge as the a
 10. **GitHub is a clean code-output destination.** Synchronize only the final approved code deliverables and repository files needed to build, test, run, license, and use the project. Exclude GitLab collaboration records and internal coordination material.
 11. **GitHub must be named explicitly.** Never infer GitHub from generic requests such as "提交推送", "发布", "建 PR", or "同步远端". A GitHub write requires the user to explicitly say GitHub and approve the exact final code candidate and destination.
 12. **Final confirmation is mandatory.** Do not push code, open or update a GitHub pull request, merge, tag, publish a release, or otherwise synchronize final code to GitHub until the user explicitly approves the final GitLab result.
-13. **GitHub operations use the user's identity.** Never use the agent's GitHub account, token, SSH key, bot identity, or commit-signing identity for promotion.
-14. **Identity must be verified, not inferred.** Before promotion, verify that the active GitHub credentials belong to the user-designated account. If identity is absent, ambiguous, or wrong, stop and ask the user to authenticate or select the correct credentials.
-15. **Do not leak credentials across forges.** Keep GitLab agent credentials and GitHub user credentials isolated in their intended credential stores.
+13. **Identity must be verified, not inferred.** Before GitLab or GitHub writes, verify that the active credentials belong to the user-designated account. If identity is absent, ambiguous, shared, automated, or wrong, stop and ask the user to authenticate or select the correct credentials.
+14. **Do not leak credentials across forges.** Keep each forge's user credentials isolated in its intended credential store; never request that credentials be pasted into chat.
 
 ## Remote Model
 
@@ -62,9 +61,9 @@ Generic repository operations target the GitLab working remote. GitHub is never 
 
 Inspect repository status, current branch, remote URLs, default branches, tracking relationships, GitLab namespace ownership, and project membership. Identify exactly one user-owned GitLab working remote and one user-owned GitHub publication remote.
 
-If the GitLab project does not yet exist, create it only in a namespace owned or controlled by the user. If the agent lacks permission to create there, ask the user to create the project or grant the minimum required group/project permission. Never fall back to the agent's personal namespace.
+If the GitLab project does not yet exist, create it only through the user's verified GitLab account in a namespace owned or controlled by the user. If the current credentials cannot create it there, ask the user to authenticate or create the project. Never fall back to an agent, bot, service, or unrelated namespace.
 
-**Complete when:** each remote's forge, user-owned namespace, repository path, purpose, default branch, and the agent's collaborator role are known; no uncommitted user work has been disturbed.
+**Complete when:** each remote's forge, user-owned namespace, repository path, purpose, default branch, and verified user account are known; no uncommitted user work has been disturbed.
 
 ### 2. Confirm the project milestones with the user
 
@@ -84,47 +83,41 @@ After confirmation, create or update the corresponding GitLab milestone and seed
 
 **Complete when:** the user has explicitly confirmed the milestone plan and the confirmed structure is represented in GitLab.
 
-### 3. Verify GitLab agent identity
+### 3. Verify the user's GitLab and Git identities
 
-Verify the GitLab CLI/API or Git transport identity before creating remote artifacts. Confirm that it is the authorized agent account acting as a member of the user's project, not as the project owner and not as the user's identity. Verify the project path remains under the user's namespace.
+Before creating commits or remote artifacts, verify that GitLab API, HTTPS, SSH, browser, or CLI access belongs to the user-designated GitLab account and that the project path remains under a namespace owned or controlled by the user. Do not use a shared agent token, agent account, bot account, or service identity by default.
 
-Use a dedicated agent branch namespace where practical, such as:
+Use a focused branch name that follows the repository's conventions. An `agent/` prefix may describe the workflow but does not imply a separate forge identity.
 
-```text
-agent/<task-slug>
-```
-
-Before the first agent-authored commit in each repository, set the approved agent author and committer identity using repository-local configuration only. For this profile, use:
+Commit metadata and forge authentication are separate controls. Configure repository-local Git author information only when the effective identity is missing or does not match the user's approved identity:
 
 ```bash
-git config --local user.name "Agent Bot"
-git config --local user.email "agent@aberrrrrrr.space"
+git config --local user.name "<verified user name>"
+git config --local user.email "<verified user email>"
 ```
 
-Never change `--global` or `--system` Git identity. Do not inherit the user's identity for agent-authored development commits. If another agent profile is authorized, use its explicitly approved name and email instead of inventing values.
+Use only name and email values verified by the user or already established for that repository. Never invent them. Do not change `--global` or `--system` identity unless the user explicitly asks to change their own Git configuration.
 
-Verify the effective identity before committing:
+Verify the effective author and committer before committing:
 
 ```bash
-git config --local --get user.name
-git config --local --get user.email
+git config --get user.name
+git config --get user.email
 git var GIT_AUTHOR_IDENT
 git var GIT_COMMITTER_IDENT
 ```
 
-The expected author and committer must both resolve to the authorized agent identity. An empty local value, a user-owned identity, or an unexpected inherited identity is a stop condition: correct the repository-local configuration before committing.
-
-After each commit, verify its recorded attribution:
+After committing, verify the recorded attribution:
 
 ```bash
 git show -s --format='Author: %an <%ae>%nCommitter: %cn <%ce>' HEAD
 ```
 
-Commit metadata and forge authentication are separate controls. Also verify that GitLab API, HTTPS, SSH, or CLI operations authenticate as the authorized `agent` account. A correct `Agent Bot` commit does not prove the push used the agent account, and a correct GitLab login does not prove commit attribution.
+The user's GitLab credentials must also be used for pushes, issues, milestones, merge requests, comments, Wiki operations, pipelines, merges, tags, and releases. An email-associated commit does not determine who performed those GitLab actions; the access token, SSH key, OAuth session, or browser session does.
 
-Ordinary development commits must use the agent as both author and committer. A protected-branch merge commit may use the user's GitLab identity when repository policy requires the owner to merge, but it must not rewrite the underlying agent-authored commits or imply that the user authored them.
+If a separate agent or bot identity is already configured, stop before using it. Either switch to the user's verified identity or obtain explicit user approval for that specific operation. Do not silently preserve a legacy shared-agent workflow.
 
-**Complete when:** the repository-local author and committer are the approved agent identity, the GitLab transport/API account is the authorized agent collaborator, the project remains user-owned, and the branch is based on the intended GitLab target branch.
+**Complete when:** commit author and committer resolve to the approved user identity, GitLab operations authenticate as the user-designated account, the project remains user-owned, and the branch is based on the intended GitLab target branch.
 
 ### 4. Track development and backlog in GitLab
 
@@ -133,7 +126,7 @@ Perform development in focused GitLab branches. Use the confirmed milestone as t
 Maintain visible progress throughout development:
 
 - Link branches and merge requests to their issues and milestone.
-- Self-assign issues the agent owns and move them through the project's workflow labels or board states.
+- Assign issues to the user-designated GitLab account when explicit ownership is useful, and move them through the project's workflow labels or board states.
 - Post concise updates when work starts, reaches a meaningful checkpoint, becomes blocked, changes scope, or finishes.
 - Reflect progress in issue checklists, milestone completion, merge-request descriptions, and pipeline results.
 - Record decisions and validation in GitLab even when the discussion also occurred in chat.
@@ -142,7 +135,7 @@ Maintain visible progress throughout development:
 - Keep Wiki pages focused on internal project knowledge; link them to relevant GitLab issues and merge requests for traceability.
 - Do not prepare GitHub Wiki copies or export collaboration pages into the code repository.
 
-Create a new self-assigned issue when discovered work should persist beyond the immediate edit. Use the project's existing issue types and labels; when none exist, prefer clear categories such as:
+Create and, when useful, assign a new issue to the user-designated GitLab account when discovered work should persist beyond the immediate edit. Use the project's existing issue types and labels; when none exist, prefer clear categories such as:
 
 - `type::bug` for reproducible defects or regressions.
 - `type::feature` for new user-facing capability.
@@ -214,19 +207,17 @@ Record the resulting GitHub code commit, pull request, tag, or release in the Gi
 | Operation | Default identity | User confirmation needed? |
 |---|---|---|
 | Milestone proposal and scope changes | Agent proposes; user confirms | Yes, before executing new committed scope |
-| GitLab issue/backlog/progress updates | Authorized agent GitLab identity | No, within confirmed milestones |
-| GitLab Wiki updates | Authorized agent GitLab identity | No, within confirmed milestones; never copied to GitHub |
-| GitLab `@user` decision request | Agent identity | Only when user input is actionable and needed |
-| GitLab branch/commit/MR/comment/CI | Authorized agent GitLab identity | No, within assigned task scope |
-| GitLab merge to working target | Agent identity only if repository policy permits | Follow project merge policy |
+| GitLab issue/backlog/progress/Wiki updates | Verified user GitLab identity | No, within confirmed milestones |
+| GitLab branch/commit/push/MR/comment/CI | Verified user GitLab and Git identities | No, within confirmed task scope |
+| GitLab merge/tag/release | Verified user GitLab identity | Follow project policy and the user's instruction |
 | GitHub fetch/read/check status | User-owned or anonymous read access | No write approval implied |
 | GitHub push/PR/merge/tag/release | Verified user GitHub identity | Yes, explicit final confirmation |
-| Rewriting authorship or signing as user | Verified user identity and signing setup | Yes, explicit instruction |
+| Separate agent, bot, or service identity | Disabled by default | Yes, explicit opt-in for the named operation |
 
 ## Pitfalls
 
-- Creating a project under the agent's personal namespace makes the agent the owner and breaks the collaboration model. Create only under a user-owned namespace, or stop and request access.
-- Agent Developer or Maintainer permissions do not transfer ownership. The user remains the namespace/project owner and controls membership, visibility, archival, transfer, and deletion.
+- Creating a project outside the user's namespace breaks the ownership model. Create only under a user-owned namespace, or stop and request access.
+- A shared agent, bot, or service credential obscures who performed GitLab actions. Use the user's verified credentials unless the user explicitly opts into a separate identity for a named operation.
 - Starting implementation before milestone confirmation turns assumptions into committed scope. Stop after planning until the user confirms.
 - Local TODO lists and chat updates are not durable project tracking. Important future or discovered work belongs in GitLab issues.
 - Creating an issue for every minor thought produces backlog noise. Create issues only for actionable work with a clear outcome and acceptance criteria.
@@ -235,26 +226,24 @@ Record the resulting GitHub code commit, pull request, tag, or release in the Gi
 - Mirroring the GitLab Wiki or copying issue/MR discussions into GitHub leaks the collaboration process. GitHub receives only approved final code output.
 - Public usage documentation may be part of the code deliverable, but it must be purpose-written for users rather than exported from internal GitLab Wiki or discussion history.
 - A GitLab mirror can be stale. Fetch and compare before branching and again before promotion.
-- Setting only `user.name`, relying on an inherited email, or checking identity only after committing can misattribute agent work. Configure and verify both repository-local fields before the first commit.
-- `git config user.name` does not prove remote authentication identity. Verify both commit metadata and forge credentials.
-- An authenticated `gh` session may point to the agent's account. Never treat successful authentication as sufficient identity proof.
-- SSH host aliases may select different keys. Verify which account the GitHub remote authenticates as before writing.
+- A matching commit email does not prove who pushed or created an Issue, MR, comment, or Wiki edit. Verify both commit metadata and forge credentials.
+- An authenticated forge session may point to a shared, bot, or wrong account. Never treat successful authentication as sufficient identity proof.
+- SSH host aliases may select different keys. Verify which user account the remote authenticates as before writing.
 - Mirroring tools, CI jobs, or webhooks may auto-push to GitHub and bypass the confirmation gate. Disable or constrain automatic write-back unless the user has explicitly approved that automation.
 - GitLab approval is not automatically GitHub publication approval. The final gate must name the current candidate and destination.
-- Do not rewrite agent-authored history merely to make it appear user-authored. Authorship must remain truthful unless the user deliberately creates an approved final commit under their identity.
+- Do not fabricate identity fields or signatures. Use the user's verified Git and forge identity, and preserve existing truthful authorship unless the user explicitly approves a history transformation.
 
 ## Verification Checklist
 
 - [ ] GitLab and GitHub remote roles are explicit.
-- [ ] Every project is under a user-owned namespace; the agent is only a member/collaborator.
-- [ ] The agent did not create or retain a project under its personal namespace.
+- [ ] Every project is under a user-owned or user-controlled namespace.
 - [ ] Unqualified repository actions were interpreted as GitLab; GitHub was targeted only when explicitly named.
 - [ ] Daily development and collaboration occurred in GitLab.
-- [ ] GitLab write operations used the authorized agent identity.
-- [ ] Repository-local `user.name` and `user.email` match the approved agent identity.
-- [ ] Agent-authored commits record the agent as both author and committer.
-- [ ] GitLab transport/API authentication was verified separately from commit metadata.
-- [ ] No global or system Git identity was modified.
+- [ ] GitLab writes, including Issues, MRs, comments, Wiki edits, pushes, and merges, used the verified user-designated account.
+- [ ] Commit author and committer match the user's approved Git identity.
+- [ ] Forge authentication was verified separately from commit metadata.
+- [ ] No shared agent, bot, or service identity was used without explicit opt-in.
+- [ ] No global or system Git identity was modified without explicit user instruction.
 - [ ] Milestones, issues, MR discussions, progress logs, decisions, and Wiki pages remain GitLab-only.
 - [ ] The GitHub candidate contains only final code deliverables and necessary public repository files.
 - [ ] The final candidate is identified by commit SHA or immutable MR state.
