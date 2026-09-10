@@ -1,7 +1,7 @@
 ---
 name: gitlab-first-agent-development
 description: Develop through GitLab and promote to GitHub safely.
-version: 0.4.0
+version: 0.5.0
 author: aBER0724, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -94,9 +94,37 @@ Use a dedicated agent branch namespace where practical, such as:
 agent/<task-slug>
 ```
 
-Set repository-local Git author configuration for agent-authored commits when needed. Do not overwrite the user's global Git configuration.
+Before the first agent-authored commit in each repository, set the approved agent author and committer identity using repository-local configuration only. For this profile, use:
 
-**Complete when:** the active GitLab account and commit author are known, and the branch is based on the intended GitLab target branch.
+```bash
+git config --local user.name "Agent Bot"
+git config --local user.email "agent@aberrrrrrr.space"
+```
+
+Never change `--global` or `--system` Git identity. Do not inherit the user's identity for agent-authored development commits. If another agent profile is authorized, use its explicitly approved name and email instead of inventing values.
+
+Verify the effective identity before committing:
+
+```bash
+git config --local --get user.name
+git config --local --get user.email
+git var GIT_AUTHOR_IDENT
+git var GIT_COMMITTER_IDENT
+```
+
+The expected author and committer must both resolve to the authorized agent identity. An empty local value, a user-owned identity, or an unexpected inherited identity is a stop condition: correct the repository-local configuration before committing.
+
+After each commit, verify its recorded attribution:
+
+```bash
+git show -s --format='Author: %an <%ae>%nCommitter: %cn <%ce>' HEAD
+```
+
+Commit metadata and forge authentication are separate controls. Also verify that GitLab API, HTTPS, SSH, or CLI operations authenticate as the authorized `agent` account. A correct `Agent Bot` commit does not prove the push used the agent account, and a correct GitLab login does not prove commit attribution.
+
+Ordinary development commits must use the agent as both author and committer. A protected-branch merge commit may use the user's GitLab identity when repository policy requires the owner to merge, but it must not rewrite the underlying agent-authored commits or imply that the user authored them.
+
+**Complete when:** the repository-local author and committer are the approved agent identity, the GitLab transport/API account is the authorized agent collaborator, the project remains user-owned, and the branch is based on the intended GitLab target branch.
 
 ### 4. Track development and backlog in GitLab
 
@@ -207,6 +235,7 @@ Record the resulting GitHub code commit, pull request, tag, or release in the Gi
 - Mirroring the GitLab Wiki or copying issue/MR discussions into GitHub leaks the collaboration process. GitHub receives only approved final code output.
 - Public usage documentation may be part of the code deliverable, but it must be purpose-written for users rather than exported from internal GitLab Wiki or discussion history.
 - A GitLab mirror can be stale. Fetch and compare before branching and again before promotion.
+- Setting only `user.name`, relying on an inherited email, or checking identity only after committing can misattribute agent work. Configure and verify both repository-local fields before the first commit.
 - `git config user.name` does not prove remote authentication identity. Verify both commit metadata and forge credentials.
 - An authenticated `gh` session may point to the agent's account. Never treat successful authentication as sufficient identity proof.
 - SSH host aliases may select different keys. Verify which account the GitHub remote authenticates as before writing.
@@ -222,6 +251,10 @@ Record the resulting GitHub code commit, pull request, tag, or release in the Gi
 - [ ] Unqualified repository actions were interpreted as GitLab; GitHub was targeted only when explicitly named.
 - [ ] Daily development and collaboration occurred in GitLab.
 - [ ] GitLab write operations used the authorized agent identity.
+- [ ] Repository-local `user.name` and `user.email` match the approved agent identity.
+- [ ] Agent-authored commits record the agent as both author and committer.
+- [ ] GitLab transport/API authentication was verified separately from commit metadata.
+- [ ] No global or system Git identity was modified.
 - [ ] Milestones, issues, MR discussions, progress logs, decisions, and Wiki pages remain GitLab-only.
 - [ ] The GitHub candidate contains only final code deliverables and necessary public repository files.
 - [ ] The final candidate is identified by commit SHA or immutable MR state.
