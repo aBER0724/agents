@@ -56,6 +56,24 @@
       ]
     },
     {
+      "name": "contribute",
+      "source": "github/mindfold-ai/Trellis/contribute",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "create-manifest",
+      "source": "github/mindfold-ai/Trellis/create-manifest",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "name": "daily-morning-report",
       "source": "productivity/daily-morning-report",
       "use_count": 174,
@@ -123,6 +141,20 @@
       ]
     },
     {
+      "name": "first-principles-thinking",
+      "source": "github/mindfold-ai/Trellis/first-principles-thinking",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/axiom-based-reasoning.md",
+        "references/bias-and-debiasing.md",
+        "references/case-studies.md",
+        "references/decomposition-frameworks.md",
+        "references/thinking-models-toolkit.md"
+      ]
+    },
+    {
       "name": "github-operations",
       "source": "github/github-operations",
       "use_count": 12,
@@ -134,6 +166,60 @@
     {
       "name": "gitlab-first-agent-development",
       "source": "software-development/gitlab-first-agent-development",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "gitnexus-cli",
+      "source": "github/mindfold-ai/Trellis/gitnexus-cli",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "gitnexus-debugging",
+      "source": "github/mindfold-ai/Trellis/gitnexus-debugging",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "gitnexus-exploring",
+      "source": "github/mindfold-ai/Trellis/gitnexus-exploring",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "gitnexus-guide",
+      "source": "github/mindfold-ai/Trellis/gitnexus-guide",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "gitnexus-impact-analysis",
+      "source": "github/mindfold-ai/Trellis/gitnexus-impact-analysis",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "gitnexus-refactoring",
+      "source": "github/mindfold-ai/Trellis/gitnexus-refactoring",
       "use_count": 0,
       "state": "active",
       "files": [
@@ -300,6 +386,15 @@
       ]
     },
     {
+      "name": "python-design",
+      "source": "github/mindfold-ai/Trellis/python-design",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "name": "research-lit",
       "source": "research/research-lit",
       "use_count": 16,
@@ -338,6 +433,187 @@
       "files": [
         "SKILL.md",
         "references/date-and-completed.md"
+      ]
+    },
+    {
+      "name": "trellis-before-dev",
+      "source": "github/mindfold-ai/Trellis/trellis-before-dev",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "trellis-brainstorm",
+      "source": "github/mindfold-ai/Trellis/trellis-brainstorm",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "trellis-break-loop",
+      "source": "github/mindfold-ai/Trellis/trellis-break-loop",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "trellis-channel",
+      "source": "github/mindfold-ai/Trellis/trellis-channel",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/command-reference.md",
+        "references/forum.md",
+        "references/progress-debugging.md",
+        "references/workers.md",
+        "references/workflows.md"
+      ]
+    },
+    {
+      "name": "trellis-check",
+      "source": "github/mindfold-ai/Trellis/trellis-check",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "trellis-continue",
+      "source": "github/mindfold-ai/Trellis/trellis-continue",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "trellis-finish-work",
+      "source": "github/mindfold-ai/Trellis/trellis-finish-work",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "trellis-meta",
+      "source": "github/mindfold-ai/Trellis/trellis-meta",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/claude-code/agents.md",
+        "references/claude-code/hooks.md",
+        "references/claude-code/multi-session.md",
+        "references/claude-code/overview.md",
+        "references/claude-code/ralph-loop.md",
+        "references/claude-code/scripts.md",
+        "references/claude-code/worktree-config.md",
+        "references/core/files.md",
+        "references/core/overview.md",
+        "references/core/scripts.md",
+        "references/core/specs.md",
+        "references/core/tasks.md",
+        "references/core/workspace.md",
+        "references/customize-local/add-project-local-conventions.md",
+        "references/customize-local/change-agents.md",
+        "references/customize-local/change-context-loading.md",
+        "references/customize-local/change-hooks.md",
+        "references/customize-local/change-skills-or-commands.md",
+        "references/customize-local/change-spec-structure.md",
+        "references/customize-local/change-task-lifecycle.md",
+        "references/customize-local/change-workflow.md",
+        "references/customize-local/overview.md",
+        "references/how-to-modify/add-agent.md",
+        "references/how-to-modify/add-command.md",
+        "references/how-to-modify/add-phase.md",
+        "references/how-to-modify/add-spec.md",
+        "references/how-to-modify/change-verify.md",
+        "references/how-to-modify/modify-hook.md",
+        "references/how-to-modify/overview.md",
+        "references/local-architecture/bundled-skills.md",
+        "references/local-architecture/context-injection.md",
+        "references/local-architecture/generated-files.md",
+        "references/local-architecture/multi-agent-channel.md",
+        "references/local-architecture/overview.md",
+        "references/local-architecture/spec-system.md",
+        "references/local-architecture/task-system.md",
+        "references/local-architecture/workflow.md",
+        "references/local-architecture/workspace-memory.md",
+        "references/meta/platform-compatibility.md",
+        "references/meta/self-iteration-guide.md",
+        "references/meta/trellis-local-template.md",
+        "references/platform-files/agents.md",
+        "references/platform-files/hooks-and-settings.md",
+        "references/platform-files/overview.md",
+        "references/platform-files/platform-map.md",
+        "references/platform-files/skills-and-commands.md"
+      ]
+    },
+    {
+      "name": "trellis-session-insight",
+      "source": "github/mindfold-ai/Trellis/trellis-session-insight",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/cli-quick-reference.md",
+        "references/triggering-patterns.md"
+      ]
+    },
+    {
+      "name": "trellis-spec-bootstrap",
+      "source": "github/mindfold-ai/Trellis/trellis-spec-bootstrap",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/mcp-setup.md",
+        "references/repository-analysis.md",
+        "references/spec-task-planning.md",
+        "references/spec-writing.md"
+      ]
+    },
+    {
+      "name": "trellis-start",
+      "source": "github/mindfold-ai/Trellis/trellis-start",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "trellis-update-spec",
+      "source": "github/mindfold-ai/Trellis/trellis-update-spec",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "ts-sdk-author",
+      "source": "github/mindfold-ai/Trellis/ts-sdk-author",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "references/module-boundaries-and-plugins.md",
+        "references/package-json-exports.md",
+        "references/tsdown-bundling.md",
+        "references/turborepo-for-sdk.md",
+        "references/type-design-for-public-api.md",
+        "references/verification-and-publishing.md",
+        "references/workspace-and-layout.md"
       ]
     }
   ],

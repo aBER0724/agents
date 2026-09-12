@@ -2,7 +2,7 @@
 
 A curated collection of the skills used regularly in this profile for Hermes, research, Japanese graduate admissions, Obsidian, automation, and software work.
 
-The repository is intentionally small: stale, archived, duplicate, provider-specific, and unused runtime skills are excluded. Current curated set: **27 skills**.
+The repository is intentionally small: stale, archived, duplicate, provider-specific, and unused runtime skills are excluded. Current curated set: **50 skills**.
 
 ## Curation rule
 
@@ -72,6 +72,18 @@ agent-skills/
 - [hermes-agent-skill-authoring](skills/hermes-agent-skill-authoring/)
 - [gitlab-first-agent-development](skills/gitlab-first-agent-development/)
 - [software-development-workflows](skills/software-development-workflows/)
+- [trellis-before-dev](skills/trellis-before-dev/)
+- [trellis-brainstorm](skills/trellis-brainstorm/)
+- [trellis-break-loop](skills/trellis-break-loop/)
+- [trellis-channel](skills/trellis-channel/)
+- [trellis-check](skills/trellis-check/)
+- [trellis-continue](skills/trellis-continue/)
+- [trellis-finish-work](skills/trellis-finish-work/)
+- [trellis-meta](skills/trellis-meta/)
+- [trellis-session-insight](skills/trellis-session-insight/)
+- [trellis-spec-bootstrap](skills/trellis-spec-bootstrap/)
+- [trellis-start](skills/trellis-start/)
+- [trellis-update-spec](skills/trellis-update-spec/)
 
 ## Quick start
 
