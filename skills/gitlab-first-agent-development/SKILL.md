@@ -1,8 +1,8 @@
 ---
 name: gitlab-first-agent-development
 description: Develop through GitLab and promote to GitHub safely.
-version: 0.8.0
-author: aBER0724, Hermes Agent
+version: 0.9.0
+author: aBER0724
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -55,6 +55,30 @@ Inspect the existing repository before changing names. Do not silently replace w
 
 Generic repository operations target the GitLab working remote. GitHub is never an implicit default; it becomes a target only when the user explicitly names GitHub and passes the final publication gate.
 
+## Forge-Specific Submodule Publication
+
+Submodules are forge-specific publication metadata. When a parent repository and its submodule are published to both GitLab and GitHub, maintain two valid parent variants rather than pushing one forge's `.gitmodules` and gitlink unchanged to the other forge:
+
+| Parent destination | `.gitmodules` URL | Gitlink commit |
+|---|---|---|
+| GitLab parent | User-owned GitLab submodule URL | Commit that exists in the GitLab submodule repository |
+| GitHub parent | User-owned GitHub submodule URL | Commit that exists in the GitHub submodule repository |
+
+The GitLab and GitHub child commits may have identical content but different SHAs because publication can recreate commits with a forge-specific verified identity. Never assume content equivalence makes a foreign SHA clickable or fetchable. Verify the exact gitlink SHA through the destination forge's child repository before publishing the parent.
+
+Use this sequence when a changed repository is referenced as a submodule by a parent repository:
+
+1. Publish and verify the child candidate on GitLab.
+2. Update the GitLab parent variant so `.gitmodules` points to the GitLab child and its gitlink points to the verified GitLab child SHA; push and verify the GitLab parent.
+3. Publish and verify the child candidate on GitHub using the approved GitHub identity and history strategy.
+4. Build a separate GitHub parent publication candidate from the intended GitHub parent base. Set `.gitmodules` to the GitHub child URL and the gitlink to the verified GitHub child SHA.
+5. Before the GitHub parent write, scan the complete candidate tree and all commits that will become reachable from the target branch for private GitLab hostnames, SSH URLs, internal namespaces, and other GitLab-only metadata.
+6. Push the GitHub parent candidate only after its submodule link resolves on GitHub; read back the GitHub parent tree and child commit.
+
+**Do not round-trip forge-specific parent commits.** A GitLab parent commit containing a GitLab submodule URL must not be pushed or merged into GitHub and then “fixed” in a later commit, because the private URL remains exposed in GitHub history. Likewise, do not copy the GitHub parent variant back over the GitLab parent. Keep separate publication commits or branches whose trees are appropriate for their destination.
+
+If a private GitLab URL or GitLab-only child SHA was already published to GitHub, a tip-only correction is insufficient when privacy requires removal. With explicit user authorization, rebuild GitHub history from the last clean public commit, preserve the intended current public tree, verify that the private string is absent from the entire reachable history, and use a lease-protected force update. Never rewrite GitLab history as part of that cleanup unless the user separately requests it.
+
 ## GitHub Request Execution Order
 An explicit request to commit or push to GitHub does not bypass GitLab-first collaboration. Interpret `提交/推送到 GitHub`, `commit/push to GitHub`, or equivalent as a two-stage operation:
 
@@ -101,6 +125,8 @@ For each Wiki update: search/read the existing page first, preserve unrelated co
 ### 1. Establish repository roles
 
 Inspect repository status, current branch, remote URLs, default branches, tracking relationships, GitLab namespace ownership, and project membership. Identify exactly one user-owned GitLab working remote and one user-owned GitHub publication remote.
+
+When submodules are present, also inspect `.gitmodules`, every submodule path, each submodule's remotes, and the gitlink recorded in the parent tree. Classify each URL and SHA as GitLab-working or GitHub-publication metadata before making any parent commit.
 
 If the GitLab project does not yet exist, create it only through the user's verified GitLab account in a namespace owned or controlled by the user. If the current credentials cannot create it there, ask the user to authenticate or create the project. Never fall back to an agent, bot, service, or unrelated namespace.
 
@@ -295,6 +321,8 @@ Record the resulting GitHub code commit, pull request, tag, or release in the Gi
 - A GitHub request does not authorize skipping GitLab-first sequencing. Never push to GitHub before the candidate is pushed to GitLab and its tracking state is verified.
 - Treating an unspecified "push" or "publish" request as GitHub violates the forge boundary. Default to GitLab unless the user explicitly names GitHub.
 - Mirroring the GitLab Wiki or copying issue/MR discussions into GitHub leaks the collaboration process. GitHub receives only approved final code output.
+- Treating a submodule as forge-neutral breaks parent links. Keep GitLab and GitHub parent variants with destination-specific `.gitmodules` URLs and reachable child SHAs.
+- Fixing a leaked GitLab URL with a later GitHub commit does not remove it from history. If privacy matters, rewrite the GitHub branch from a clean public base and scan all reachable commits.
 - Public usage documentation may be part of the code deliverable, but it must be purpose-written for users rather than exported from internal GitLab Wiki or discussion history.
 - A GitLab mirror can be stale. Fetch and compare before branching and again before promotion.
 - A matching commit email does not prove who pushed or created an Issue, MR, comment, or Wiki edit. Verify both commit metadata and forge credentials.
@@ -330,5 +358,8 @@ Record the resulting GitHub code commit, pull request, tag, or release in the Gi
 - [ ] GitHub credentials were verified as belonging to the user-designated account.
 - [ ] No agent or bot GitHub credential was used.
 - [ ] Destination divergence, branch protections, tests, and CI were checked.
+- [ ] Every GitLab parent submodule URL points to GitLab and every recorded gitlink SHA exists in the GitLab child repository.
+- [ ] Every GitHub parent submodule URL points to GitHub and every recorded gitlink SHA exists in the GitHub child repository.
+- [ ] No GitLab-specific parent commit was round-tripped into GitHub; the GitHub candidate's full reachable history contains no private GitLab URL or internal metadata.
 - [ ] GitHub contains exactly the approved content and history operation.
 - [ ] GitLab records the resulting GitHub commit, pull request, tag, or release.
