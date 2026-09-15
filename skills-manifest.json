@@ -2,6 +2,15 @@
   "selection_rule": "active skills used at least fifteen times in the current profile plus explicitly retained core workflows; stale and unused skills excluded",
   "skills": [
     {
+      "name": "ai-slop-taste",
+      "source": "github/zerob13/skills/ai-slop-taste",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "name": "anki-connect",
       "source": "productivity/anki-connect",
       "use_count": 28,
@@ -319,6 +328,22 @@
         "references/sit-ssfs-vs-general.md",
         "references/tus-rikadai-2026.md",
         "references/uec-admission-findings.md"
+      ]
+    },
+    {
+      "name": "kill-ai-slop",
+      "source": "github/yetone/kill-ai-slop/skill",
+      "use_count": 0,
+      "state": "active",
+      "files": [
+        "SKILL.md",
+        "README.md",
+        "references/detection.md",
+        "references/fixes.md",
+        "references/taxonomy.md",
+        "scripts/rules.ru.mjs",
+        "scripts/scan.mjs",
+        "scripts/scan.test.mjs"
       ]
     },
     {

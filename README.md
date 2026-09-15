@@ -2,7 +2,7 @@
 
 A curated collection of the skills used regularly in this profile for Hermes, research, Japanese graduate admissions, Obsidian, automation, and software work.
 
-The repository is intentionally small: stale, archived, duplicate, provider-specific, and unused runtime skills are excluded. Current curated set: **50 skills**.
+The repository is intentionally small: stale, archived, duplicate, provider-specific, and unused runtime skills are excluded. Current curated set: **52 skills**.
 
 ## Curation rule
 
@@ -69,7 +69,9 @@ agent-skills/
 
 ### Software development
 
+- [ai-slop-taste](skills/ai-slop-taste/)
 - [hermes-agent-skill-authoring](skills/hermes-agent-skill-authoring/)
+- [kill-ai-slop](skills/kill-ai-slop/)
 - [gitlab-first-agent-development](skills/gitlab-first-agent-development/)
 - [software-development-workflows](skills/software-development-workflows/)
 - [trellis-before-dev](skills/trellis-before-dev/)
