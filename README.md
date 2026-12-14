@@ -1,63 +1,85 @@
-## Agents
+# Agents
 
-我的 agent 配置.
+我常用的 Agent 技能和配置。
 
-### SKILL
+- [工作方式](#工作方式)
+- [多智能体协作](#多智能体协作)
+- [开发](#开发)
+- [浏览器](#浏览器)
+- [表达](#表达)
+- [个人管理](#个人管理)
 
-| 技能 | 作用 |
-|---|---|
-| `skills/astack` | 一个主会话拆任务, 多个 dev 并行改, reviewer 审查后合并 |
-| `skills/astack-cindy` | 同一套流程, 在 Cindy 里运行 |
+## 工作方式
 
-#### astack
+### [pstack](skills/pstack/)
 
-主会话当 lead. lead 拆目标, 派任务, 合并结果. lead 不写功能代码.
+- `/reframe <问题描述>`：用专业术语重新描述问题。
+- `/sharpen <任务>`：不扩大范围，补充执行方法和验收标准。
+- `/poteto-mode <任务>`：拆解任务，逐步实现并验证结果。
 
-| 路径 | 内容 |
-|---|---|
-| `skills/astack/SKILL.md` | lead 的完整流程 |
-| `skills/astack/models.md` | 每个角色的模型, 和备用顺序 |
-| `skills/astack/seed/AGENTS.md` | 项目规则模板: 门禁, 规则, 自进化 |
-| `skills/astack/seed/REVIEW.md` | 审查标准模板 |
-| `subagents/dev.md` | 实现一条任务 |
-| `subagents/reviewer.md` | 只读审查 |
-| `subagents/writer.md` | 只读写用户可见文案 |
+## 多智能体协作
 
-子代理文件不含规则. dev 和 reviewer 读项目根的 `AGENTS.md` 和 `REVIEW.md`.
+在 Git 项目中任选一个入口。默认流程包含提交和推送。
 
-##### 用法
+### [astack](skills/astack/SKILL.md)
 
-在项目里运行 `/astack <PRD 路径, 或一句话任务>`.
+`/astack <PRD 路径或一句话任务>`：主会话拆分任务，子代理并行开发、撰写文案和审查代码。中断后用同一目标继续。
 
-项目缺 `AGENTS.md` 或 `REVIEW.md` 时, `/astack` 按 `seed/` 的模板补. 已有的文件不覆盖.
+[工作流](skills/astack/SKILL.md) · [模型配置](skills/astack/models.md) · [角色分工](subagents/)
 
-一次运行对应一个目标. 做到交付就结束. 进度记在项目的 `TASKS.md`. 中断后再运行一次, 会接着做.
+### [astack-cindy](skills/astack-cindy/SKILL.md)
 
-##### 分工
+`/astack-cindy <PRD 路径或一句话任务>`：在 Cindy 中运行 astack，由 Cindy 管理团队和独立工作目录。[Cindy 版配置](skills/astack-cindy/SKILL.md)
 
-- lead 是主会话本身. lead 拆任务, 派发, 合并, 记录 `TASKS.md`.
-- dev 最多 5 个. 槽位是目录: `.worktrees/dev/1` 到 `.worktrees/dev/5`. 槽位第一次用到时建, 之后跨任务复用. 派发时, lead 在空闲槽位建一个分支. 分支名是 `<类型>/<编号>-<短名>`, 例如 `fix/T4-crash-on-empty`. 类型只用 `feat`, `fix`, `refactor`, `docs`, `chore` 五个值. 分支名不含槽位号. 合并或放弃后, 分支收走, 槽位回到空闲.
-- reviewer 只读. reviewer 按 `REVIEW.md` 给出 PASS 或 FAIL. writer 只读, 按 key 写文案. 机械检查写在 `AGENTS.md` 的「门禁」里, 由一条 `verify` 命令跑. 逻辑问题由 reviewer 判断.
+## 开发
 
-#### astack-cindy
+### [software-development-workflows](skills/software-development-workflows/SKILL.md)
 
-在 Cindy 里运行 astack. 它先加载 `astack`, 再只写 Cindy 的差异.
+给出开发目标，指定要做计划、排查故障、先写测试或审查改动。
 
-##### 用法
+### [ai-slop-taste](skills/ai-slop-taste/SKILL.md)
 
-在项目里运行 `/astack-cindy <PRD 路径, 或一句话任务>`.
+提供页面或代码，找出多余的设计、重复提示和不一致的状态。[参考仓库](https://github.com/zerob13/skills)
 
-##### 和 astack 的差别
+### [reverse-engineer-anything](skills/reverse-engineer-anything/SKILL.md)
 
-| 项 | astack | astack-cindy |
-|---|---|---|
-| 团队 | 主会话调用子代理 | `start_team` 建团队 |
-| worktree | lead 建, 放在 `.worktrees/` | Cindy 建, 放在 `.cindy-worktrees/` |
-| 模型 | 读 `models.md` | 读 `models.md`, 用 `set_worker_runtime` 换备用 |
-| 角色说明 | `subagents/` 里的文件 | 写进每个 Worker 的首条任务 |
-| 收尾 | 逐个 `git worktree remove` | `end_team` |
+提供软件发行包，用 [REA](https://github.com/morluto/rea) 分析运行行为或比较版本差异。
 
-### References
+### [github-operations](skills/github-operations/SKILL.md)
+
+提供 GitHub 仓库、Issue 或 PR 链接，指定要查看的状态或执行的操作。
+
+## 浏览器
+
+### [agent-browser](skills/agent-browser/)
+
+提供网址和操作目标，用 [agent-browser](https://github.com/vercel-labs/agent-browser) 填表、提取内容或测试网页。
+
+### [yab-browser](skills/yab-browser/SKILL.md)
+
+指定 [Yab](https://github.com/yetanotherbrowser/yab-mcp) 标签页，或让助手从浏览历史中找回网页。
+
+## 表达
+
+### [humanizer-zh](skills/humanizer-zh/SKILL.md)
+
+把原稿交给 [humanizer-zh](https://github.com/op7418/humanizer-zh)，删去套话和重复表达，保留原意。
+
+### [ste](skills/ste/SKILL.md)
+
+输入 `/ste` 启用[简化技术中文](https://github.com/dualface/ste-zh)。输入「停止 ste」恢复默认写法。
+
+### [i-have-adhd](skills/i-have-adhd/SKILL.md)
+
+优先说明下一步，长清单按主题分组。[上游仓库](https://github.com/ayghri/i-have-adhd) · [自定义修改](skills/i-have-adhd/CHANGES.md)
+
+## 个人管理
+
+### [ticktick-mcp](skills/ticktick-mcp/SKILL.md)
+
+用自然语言管理滴答清单，例如「把周三交材料的提醒改到周四晚上」。[自定义修改](skills/ticktick-mcp/CHANGES.md)
+
+## References
 
 - [A Multi-Agent Parallel Coding Workflow in Cindy](https://zacharyzhang.com/blog/multi-agent-workflow)
-- [poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack)
+- [poteto's pstack](https://github.com/cursor/plugins)
